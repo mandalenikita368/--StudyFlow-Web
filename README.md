@@ -189,3 +189,94 @@ GitHub: [@mandalenikita368](https://github.com/mandalenikita368)
 ---
 
 Built with React, Node.js, Express.js, and MongoDB.
+
+
+## Code0 AI Development Experience
+
+### Activity 1: Backend Architecture Review
+
+- **Tool:** Code0 VS Code Extension
+- **Task:** Analyzed the existing backend architecture without modifying files.
+- **What Code0 helped with:**
+  - Explained the Express and Mongoose layered architecture.
+  - Traced the HTTP request flow from routes to controllers and models.
+  - Explained authentication middleware and database configuration.
+  - Identified potential improvements in validation, error handling, and separation of concerns.
+- **Independent Verification:**
+  - Verified route protection and controller mappings in `subjectRoutes.js`.
+  - Verified JWT authentication, user lookup, and request handling in `authMiddleware.js`.
+- **Outcome:** Understood the backend architecture and identified areas for future improvement. No files were modified during this activity.
+
+
+### Activity 2: JWT Authentication & API Security Review
+
+- **Tool:** Code0 VS Code Extension
+- **Task:** Reviewed the existing JWT authentication and API security implementation without modifying files.
+- **What Code0 helped with:**
+  - Explained user registration and login workflows.
+  - Explained bcrypt password hashing and password comparison.
+  - Analyzed JWT generation, verification, and expiration.
+  - Explained protected API routes and authenticated user identification.
+  - Identified security improvements such as rate limiting, token revocation, centralized error handling, and automated security tests.
+- **Independent Verification:**
+  - Verified `bcrypt.hash(password, 10)` and `bcrypt.compare()` in `authController.js`.
+  - Verified JWT payload, secret configuration, and seven-day expiration in `generateToken.js`.
+  - Verified Bearer token extraction, JWT verification, user lookup, and `req.user` assignment in `authMiddleware.js`.
+  - Verified public registration and login route mappings in `authRoutes.js`.
+- **Outcome:** Understood the authentication and authorization flow and identified potential security improvements. No files were modified during the review.
+
+
+### Activity 3: Study Session Timer & Duration Logic Review
+
+- **Tool:** Code0 VS Code Extension
+- **Task:** Analyzed the existing study session lifecycle and frontend timer implementation without modifying files.
+- **What Code0 helped with:**
+  - Explained session creation, pause, resume, and completion workflows.
+  - Traced active duration calculations and explained how paused time is excluded.
+  - Explained frontend-backend communication and session restoration after refresh.
+  - Identified possible edge cases involving concurrent sessions, browser timing, and stale UI state.
+- **Independent Verification:**
+  - Verified active-segment duration accumulation and pause state updates in `studySessionController.js`.
+  - Verified resume and completion behavior in `studySessionController.js`.
+  - Reviewed `StudyTimer.jsx` and confirmed frontend API calls and timer restoration logic.
+  - Identified an unused and incorrect `Goals` import in `StudyTimer.jsx`.
+- **Outcome:** Understood the complete study session lifecycle and identified timer-related improvements. No files were modified during the Code0 review.
+
+
+
+### Activity 4: MongoDB Schema & Data Validation Review
+
+- **Tool:** Code0 VS Code Extension
+- **Task:** Reviewed the five Mongoose models and relevant backend controllers without modifying files.
+- **What Code0 helped with:**
+  - Explained the structure and purpose of User, Subject, StudySession, Distraction, and Goal models.
+  - Explained ObjectId references and relationships between MongoDB documents.
+  - Reviewed user ownership checks and data isolation.
+  - Analyzed schema validations, default values, timestamps, enums, and unique constraints.
+  - Identified potential improvements in data integrity, input validation, and database indexing.
+- **Independent Verification:**
+  - Verified required fields, email uniqueness, password constraints, and timestamps in `User.js`.
+  - Verified subject ownership references, defaults, and schema fields in `Subject.js`.
+  - Verified session references, duration constraints, status enum, and timestamps in `StudySession.js`.
+  - Verified distraction ownership and confirmed that negative duration is rejected by the controller, although the schema does not define `min: 0`.
+  - Verified unique user-goal relationship and daily/weekly goal defaults in `Goal.js`.
+  - Reviewed authentication, subject, distraction, and goal controllers to confirm their validation and ownership checks.
+- **Outcome:** Gained a better understanding of Mongoose schemas, document relationships, validation, and user-specific data isolation. Identified improvements involving input type validation, referential integrity, compound indexes, and concurrent session handling. No files were modified during the review.
+
+### Activity 5: API Testing & Error Handling Review
+
+- **Tool:** Code0 VS Code Extension
+- **Task:** Reviewed API endpoints, authentication, input validation, and error-handling implementation.
+- **What Code0 helped with:**
+  - Identified and explained the implemented REST API endpoints.
+  - Traced authentication and user-level authorization.
+  - Reviewed validation and HTTP status code handling.
+  - Identified potential MongoDB ObjectId and database error-handling issues.
+  - Suggested manual and automated test scenarios for important workflows.
+- **Independent Verification:**
+  - Verified protected route configurations and JWT authentication middleware.
+  - Reviewed all backend route files and controllers.
+  - Verified validation and error handling in authentication, subject, session, distraction, goal, and dashboard controllers.
+  - Checked the project for automated test files and reviewed both backend and frontend package scripts.
+  - Confirmed that the backend test script is currently a placeholder and no matching automated test files were found.
+- **Outcome:** Understood the API structure, existing validation, and error-handling behavior. Identified missing automated tests and potential improvements in centralized error handling, input validation, and database error handling. No files were modified during the Code0 review.
